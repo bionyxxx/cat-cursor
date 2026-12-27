@@ -23,6 +23,17 @@ Your mouse pointer, replaced by a little cat that runs after your mouse. Or a fo
 
 There is nothing else to install. The cat's icon sits next to the clock, and Control-Alt-Shift-C turns it on or off. To remove the app, quit it from that icon and delete the file.
 
+## Linux (Hyprland only, early version)
+
+There is no download yet. To build it you need the .NET 10 SDK and clang; to run it you need neither.
+
+    dotnet publish linux -c Release -r linux-x64
+    linux/bin/Release/net10.0/linux-x64/publish/cat-cursor
+
+Ctrl+C stops it and brings your normal pointer back. Even if it crashes or is killed, a second small process brings the pointer back. If the pointer ever stays hidden, run `cat-cursor --show-pointer` or `hyprctl reload`. Your Hyprland config files are never changed.
+
+It has one character, Marmalade, who follows the pointer, naps, purrs, falls over and plays with yarn. Still missing: the dot that marks the exact spot you click, the settings window, the tray icon, sounds, the other characters and toys, languages, other desktops than Hyprland, and reactions to clicks, scrolling and typing (Linux only shows those to programs that could also read your keystrokes).
+
 ## Turning it off
 
 The app asks for no permissions and never goes online. On a Mac, to turn the cat off, press Control-Option-Command-C or use its menu bar icon. Quitting brings your normal arrow back.
@@ -86,6 +97,8 @@ The settings come in two designs, red yarn and golden cat parts. Switch between 
 | `Lang.swift` | Languages, with one file each in `Languages/` |
 
 The Windows version is in `windows/` (C#, no extra packages). `dotnet build windows` makes it on a Windows PC, and GitHub builds and tests every change.
+
+The Linux version is in `linux/` and shares the cat's behaviour with `windows/`. `cat-cursor --logictest` checks that behaviour, and `cat-cursor --sheet moves.png` draws every move into a picture. `cat.glsl` is a translation of `windows/cat.hlsl`: change both together.
 
 On a Mac, your own styles are saved in `~/Library/Application Support/Cat Cursor/styles.json`. `CATCURSOR_DIR=$(mktemp -d) "build/Cat Cursor.app/Contents/MacOS/CatCursor" --logictest` runs the checks without moving your pointer. `promo/` draws the video and pictures, and `promo/sound.py` makes every sound and the music.
 
